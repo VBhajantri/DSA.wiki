@@ -1,4 +1,4 @@
-# **C code for bubble sort using linked list**
+# **Bubble sort**
 
 #include<stdio.h><br>
 #include<stdlib.h><br>
@@ -10,10 +10,10 @@ struct node<br>
 
 };<br>
 void random(int l, int h, int n);<br>
-void add(struct node**head,int n);<br>
-void delet(struct node**head);<br>
-void display(struct node*head);<br>
-void sort(struct node*head);<br>
+void add(struct node** head,int n);<br>
+void delet(struct node** head);<br>
+void display(struct node* head);<br>
+void sort(struct node* head);<br>
 
 int main()<br>
 {<br>
@@ -51,7 +51,7 @@ int main()<br>
 <br>
 
 }<br>
-void sort(struct node*head)<br>
+void sort(struct node* head)<br>
 {
     struct node *i,*min;<br>
     struct node *j=NULL;<br>
@@ -74,15 +74,15 @@ void sort(struct node*head)<br>
         j=i;<br>
     }while(si);<br>
 }<br>
-void delet(struct node**head)<br>
+void delet(struct node** head)<br>
 {<br>
     struct node *cur=*head;<br>
     *head=(*cur).next;<br>
     free(cur);<br>
 }<br>
-void display(struct node*head)<br>
+void display(struct node* head)<br>
 {<br>
-    struct node*cur=head;<br>
+    struct node* cur=head;<br>
     while(cur)<br>
     {<br>
         printf("%d ",cur->data);<br>
@@ -118,7 +118,7 @@ void add(struct node**head,int t)<br>
 }<br>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------<br>
-# **C code for merge sort**<br>
+# **Merge sort**<br>
 
 #include<stdio.h><br>
 #include<stdlib.h><br>
@@ -288,4 +288,131 @@ void random(int l,int h,int n)<br>
     }<br>
     fclose(fp);<br>
 }<br>
+
+--------------------------------------------------------------------------------------------------------------------------------------------------<br>
+# **Selection sort**
+
+#include<stdio.h><br>
+#include<stdlib.h><br>
+#include<time.h><br>
+<br>
+struct node<br>
+{
+    int data;<br>
+    struct node*next;<br>
+<br>
+};<br>
+void random(int l, int h, int n);<br>
+void add(struct node** head,int n);<br>
+void read(struct node* head);<br>
+void display(struct node* head);<br>
+void sort(struct node* head,int n);<br>
+void ssort(struct node* head);<br>
+void delet(struct node** head);<br>
+<br>
+int main()<br>
+{<br>
+     int l, h, n;<br>
+     <br>
+    printf("enter range L-H and size\n");<br>
+    scanf("%d%d%d", &l, &h, &n);<br>
+    random(l, h, n);<br>
+    char str[10];<br>
+    int t;<br>
+    FILE * fp=fopen("input.txt","r");<br>
+    FILE* p=fopen("output.txt","w");<br>
+    struct node* head=NULL;<br>
+   while(!feof(fp))<br>
+    {<br>
+        fscanf(fp,"%s",str);<br>
+        t=atoi(str);<br>
+        add(&head,t);<br>
+    }<br>
+    fclose(fp);<br>
+    display(head);<br>
+    printf("\n The random numbers of the file \n");<br>
+    delet(&head);<br>
+    display(head);<br>
+    sort(head,n);<br>
+}<br>
+void sort(struct node* head,int n)<br>
+{<br>
+    clock_t start,stop;<br>
+    start=clock();<br>
+    ssort(head);<br>
+    printf("\n\n Sorted list:\n");<br>
+    display(head);<br>
+    stop = clock();<br>
+    struct node* cur=head;<br>
+    FILE* fp=fopen("output.txt","w");<br>
+    while(cur)<br>
+    {
+        fprintf(fp,"%d ",cur->data);<br>
+        cur=cur->next;<br>
+    }<br>
+    fprintf(fp,"\n");<br>
+        float time_r = (float)(stop - start) / CLOCKS_PER_SEC;<br>
+        fprintf(fp, "selection  %d   %f sec\n", n, time_r);<br>
+}<br>
+void ssort(struct node* head)<br>
+{<br>
+    struct node* i,* j,* min;<br>
+    int temp;<br>
+    for(i=head;i!=NULL;i=i->next)<br>
+    {<br>
+        min=i;<br>
+        for(j=i->next;j!=NULL;j=j->next)<br>
+        {<br>
+            if(min->data>j->data)<br>
+            {<br>
+                min=j;<br>
+            }<br>
+        }<br>
+        temp=i->data;<br>
+        i->data=min->data;<br>
+        min->data=temp;<br>
+    }<br>
+}<br>
+void delet(struct node** head)<br>
+{<br>
+    struct node * cur=*head;<br>
+    * head=( * cur)->next;<br>
+    free(cur);<br>
+}<br>
+void display(struct node* head)<br>
+{<br>
+    struct node* cur=head;<br>
+    while(cur)<br>
+    {<br>
+        printf("%d ",cur->data);<br>
+        cur=cur->next;<br>
+    }<br>
+}<br>
+void random(int l, int h, int n)<br>
+{<br>
+    int i, r;<br>
+    FILE *fp;
+    fp = fopen("input.txt", "w");<br>
+    for (i = 0; i < n; i++)<br>
+    {<br>
+        r = rand() % (h - l) + l;<br>
+        fprintf(fp, "%d\t", r);<br>
+    }<br>
+    fclose(fp);<br>
+}<br>
+<br>
+void add(struct node** head,int t)<br>
+{<br>
+    struct node* p;<br>
+    p=(struct node*)malloc(sizeof(struct node));<br>
+    if(p==NULL)<br>
+    {<br>
+        perror("space not available\n");<br>
+        return;<br>
+    }<br>
+    p->data=t;<br>
+    p->next= *head;<br>
+    *head=p;<br>
+}<br>
+
 
